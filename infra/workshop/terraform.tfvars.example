@@ -6,3 +6,6 @@ storage_prefix  = "storage"
 security_prefix = "security"
 github_owner    = "TU_USUARIO"
 github_repo     = "mlops-azure-hf"
+# Optional: numeric IDs for the immutable OIDC subject (see variables.tf).
+# github_owner_id = 123456
+# github_repo_id  = 987654321

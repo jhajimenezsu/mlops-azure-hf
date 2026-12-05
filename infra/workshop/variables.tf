@@ -30,6 +30,18 @@ variable "security_prefix" {
   description = "Prefix for the security account name."
 }
 
+variable "github_owner_id" {
+  type        = number
+  description = "Numeric GitHub owner ID. Set with github_repo_id when Actions presents the immutable OIDC subject (owner@id/repo@id)."
+  default     = null
+}
+
+variable "github_repo_id" {
+  type        = number
+  description = "Numeric GitHub repository ID. See github_owner_id."
+  default     = null
+}
+
 variable "github_owner" {
   type        = string
   description = "GitHub owner."

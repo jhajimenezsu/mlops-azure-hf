@@ -16,6 +16,15 @@ terraform {
 # get a service principal or federated credential, nor be destroyed later.
 data "azuread_client_config" "current" {}
 
+locals {
+  oidc_repo = (
+    var.github_owner_id != null && var.github_repo_id != null
+    ? "${var.github_owner}@${var.github_owner_id}/${var.github_repo}@${var.github_repo_id}"
+    : "${var.github_owner}/${var.github_repo}"
+  )
+  oidc_subject = "repo:${local.oidc_repo}:ref:refs/heads/${var.branch}"
+}
+
 resource "azuread_application" "github" {
   display_name = var.app_name
   owners       = [data.azuread_client_config.current.object_id]
@@ -31,7 +40,7 @@ resource "azuread_application_federated_identity_credential" "branch" {
   display_name   = "github-${var.branch}"
   description    = "GitHub Actions on ${var.github_owner}/${var.github_repo}, branch ${var.branch}"
   issuer         = "https://token.actions.githubusercontent.com"
-  subject        = "repo:${var.github_owner}/${var.github_repo}:ref:refs/heads/${var.branch}"
+  subject        = local.oidc_subject
   audiences      = ["api://AzureADTokenExchange"]
 }
 
