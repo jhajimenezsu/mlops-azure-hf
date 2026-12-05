@@ -20,4 +20,5 @@ az ml job show --name "$job_name" \
   --query "{name:name,status:status,display_name:display_name}" \
   --output json
 
-echo "https://ml.azure.com/runs/${job_name}?wsid=/subscriptions/be8d19ff-a54a-4aba-b213-bfa4042e406f/resourcegroups/rg-mlops-taller/workspaces/mlw-mlops-taller"
+subscription_id="$(az account show --query id -o tsv)"
+echo "https://ml.azure.com/runs/${job_name}?wsid=/subscriptions/${subscription_id}/resourcegroups/rg-mlops-taller/workspaces/mlw-mlops-taller"

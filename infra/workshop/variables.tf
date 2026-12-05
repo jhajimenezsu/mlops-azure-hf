@@ -1,3 +1,9 @@
+variable "subscription_id" {
+  description = "Azure subscription ID. Null uses ARM_SUBSCRIPTION_ID or the Azure CLI default."
+  type        = string
+  default     = null
+}
+
 variable "location" {
   description = "Azure region for all resources."
   type        = string
