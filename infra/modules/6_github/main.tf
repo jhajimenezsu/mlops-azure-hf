@@ -11,12 +11,19 @@ terraform {
   }
 }
 
+# Make the account running Terraform the owner explicitly: in tenants where
+# users may register apps but are not admins, an app without owners cannot
+# get a service principal or federated credential, nor be destroyed later.
+data "azuread_client_config" "current" {}
+
 resource "azuread_application" "github" {
   display_name = var.app_name
+  owners       = [data.azuread_client_config.current.object_id]
 }
 
 resource "azuread_service_principal" "github" {
   client_id = azuread_application.github.client_id
+  owners    = [data.azuread_client_config.current.object_id]
 }
 
 resource "azuread_application_federated_identity_credential" "branch" {
